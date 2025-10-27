@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fares Morsi - CV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0e27;
+            --secondary: #00f0ff;
+            --accent: #0066ff;
+            --accent-green: #00ff88;
+            --dark-bg: #1a1d2e;
+            --darker-bg: #1e2435;
+            --light: #e0e0e0;
+            --white: #ffffff;
+            --gray: #8a8fa3;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glow-color: rgba(0, 240, 255, 0.5);
+            --shadow-neon: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #0a0e27;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            object-fit: cover;
+        }
+        
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10, 14, 39, 0.85), rgba(26, 29, 46, 0.9));
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.9), rgba(0, 102, 255, 0.3));
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.2);
+            transform: translateY(-20px);
+            opacity: 0;
+            animation: fadeInDown 1s ease forwards;
+            position: relative;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(0, 255, 136, 0.1));
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        header:hover::before {
+            opacity: 1;
+        }
+        
+        @keyframes fadeInDown {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.5s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3);
+            color: var(--white);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            color: var(--secondary);
+            font-weight: 300;
+        }
+        
+        nav {
+            background: rgba(26, 29, 46, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transform: translateY(-100%);
+            animation: slideDown 0.8s ease 0.5s forwards;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes slideDown {
+            to {
+                transform: translateY(0);
+            }
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav li {
+            padding: 1rem 1.5rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--light);
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, var(--secondary), var(--accent-green));
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--secondary);
+        }
+        
+        nav a:hover {
+            color: var(--secondary);
+            text-shadow: 0 0 10px var(--secondary);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        section {
+            padding: 4rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--white);
+            position: relative;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent-green));
+            margin: 0.5rem auto;
+            box-shadow: 0 0 15px var(--secondary);
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.4s ease;
+            color: var(--light);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 240, 255, 0.3), 0 0 30px rgba(0, 240, 255, 0.2);
+            border-color: rgba(0, 240, 255, 0.5);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .card p, .card h3 {
+            color: var(--light);
+        }
+        
+        .card h3 {
+            font-family: 'Roboto', sans-serif;
+            color: var(--white);
+            font-weight: 700;
+        }
+        
+        .timeline-content h3 {
+            color: var(--white);
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .timeline-content p {
+            color: var(--light);
+        }
+        
+        .timeline-content strong {
+            color: var(--secondary);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-item i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            width: 30px;
+            text-shadow: 0 0 10px var(--secondary);
+        }
+        
+        .contact-item span {
+            color: var(--light);
+        }
+        
+        .contact-item a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .contact-item a:hover {
+            color: var(--accent-green);
+            text-shadow: 0 0 10px var(--accent-green);
+            transform: translateX(5px);
+        }
+        
+        footer p {
+            color: var(--light);
+        }
+        
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        h3 {
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        p {
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .skill-category h3 {
+            margin-bottom: 1rem;
+            color: var(--white);
+            border-bottom: 2px solid rgba(0, 240, 255, 0.3);
+            padding-bottom: 0.5rem;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+        }
+        
+        .skill-item {
+            margin-bottom: 1rem;
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+        
+        .skill-bar {
+            height: 10px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--accent-green));
+            border-radius: 5px;
+            width: 0;
+            transition: width 1.5s ease-in-out;
+            box-shadow: 0 0 10px var(--secondary), inset 0 0 10px var(--accent-green);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--secondary), var(--accent-green));
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px var(--secondary);
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .timeline-date {
+            flex: 1;
+            text-align: right;
+            padding-right: 2rem;
+            font-weight: 600;
+            color: var(--secondary);
+            text-shadow: 0 0 10px var(--secondary);
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            padding-left: 2rem;
+            position: relative;
+        }
+        
+        .timeline-content:before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--secondary), var(--accent-green));
+            box-shadow: 0 0 15px var(--secondary), 0 0 25px var(--secondary);
+        }
+        
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .certificate-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.4s ease;
+        }
+        
+        .certificate-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 240, 255, 0.3), 0 0 30px rgba(0, 255, 136, 0.2);
+            border-color: rgba(0, 240, 255, 0.5);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .certificate-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+        }
+        
+        .certificate-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .certificate-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px var(--secondary);
+            filter: drop-shadow(0 0 10px var(--secondary));
+        }
+        
+        .certificate-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+        }
+        
+        .certificate-card p {
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.95), rgba(0, 102, 255, 0.3));
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(0, 240, 255, 0.3);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            box-shadow: 0 -4px 20px rgba(0, 240, 255, 0.2);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .social-links a {
+            color: var(--light);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+            transform: translateY(-5px);
+            filter: drop-shadow(0 0 15px var(--secondary));
+            text-shadow: 0 0 20px var(--secondary);
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--accent-green));
+            color: var(--primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 240, 255, 0.5);
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.4);
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 240, 255, 0.6), 0 0 30px rgba(0, 255, 136, 0.4);
+            background: linear-gradient(135deg, var(--accent-green), var(--secondary));
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: rgba(26, 29, 46, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+            color: var(--light);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 240, 255, 0.3);
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--light);
+            transition: all 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--secondary);
+            text-shadow: 0 0 10px var(--secondary);
+            transform: rotate(90deg);
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .modal-btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .modal-btn.primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent-green));
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .modal-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 240, 255, 0.3);
+        }
+        
+        .modal-content h3 {
+            color: var(--white);
+            font-family: 'Roboto', sans-serif;
+            margin-bottom: 1rem;
+        }
+        
+        .modal-content p {
+            color: var(--light);
+        }
+        
+        /* Certificate Image Modal */
+        .cert-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .cert-modal.active {
+            display: flex;
+        }
+        
+        .cert-modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            animation: certModalFadeIn 0.3s ease;
+        }
+        
+        @keyframes certModalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .cert-modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 240, 255, 0.5);
+            border: 2px solid rgba(0, 240, 255, 0.3);
+        }
+        
+        .cert-modal-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            color: var(--secondary);
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-shadow: 0 0 15px var(--secondary);
+            background: rgba(26, 29, 46, 0.8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--secondary);
+        }
+        
+        .cert-modal-close:hover {
+            color: var(--accent-green);
+            transform: rotate(90deg);
+            text-shadow: 0 0 25px var(--accent-green);
+            border-color: var(--accent-green);
+        }
+        
+        .certificate-card {
+            cursor: pointer;
+        }
+        
+        .certificate-card:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .video-background {
+                height: 100vh;
+            }
+            
+            .timeline:before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .timeline-date {
+                text-align: left;
+                padding-right: 0;
+                margin-bottom: 0.5rem;
+            }
+            
+            .timeline-content {
+                padding-left: 2.5rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+            }
+            
+            .certificates-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Background -->
+    <video class="video-background" autoplay muted loop playsinline>
+        <source src="./videos/background.mp4" type="video/mp4">
+        <!-- Fallback static background if video doesn't load -->
+    </video>
+    <div class="video-overlay"></div>
+    
+    <header>
+        <div class="container">
+            <div class="profile-img">
+                <img src="./imge/fares575700.png"alt="Fares Morsi">
+            </div>
+            <h1>FARES MOHAMED MORSI</h1>
+            <p class="tagline">Network Engineer</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#summary">Summary</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <section id="summary">
+        <div class="container">
+            <h2 class="section-title">Professional Summary</h2>
+            <div class="card">
+                <p>Dedicated and detail-oriented Network Engineer with 3 years of experience in designing, implementing, and maintaining robust network infrastructures. Adept at troubleshooting complex network issues, optimizing performance, and ensuring security across enterprise environments. Strong expertise in configuring routers, switches, firewalls, and network protocols. Proven ability to collaborate effectively with cross-functional teams to deliver reliable and scalable networking solutions. Committed to continuous learning and staying updated with the latest technological advancements.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">10/15/2023 - 6/20/2025</div>
+                    <div class="timeline-content card">
+                        <h3>Trainee</h3>
+                        <p><strong>IT Gate Academy</strong> - Cairo, Egypt</p>
+                        <p>Offers training solutions, including programs for corporate training managers to track employee progress. They specialize in IT learning solutions and are a credited training center, offering programs in areas like cybersecurity. The academy's offerings appear focused on providing industry-relevant skills and certifications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">10/4/2021 - 6/20/2025</div>
+                    <div class="timeline-content card">
+                        <h3>Management Information Systems</h3>
+                        <p><strong>El Obour Higher Institute for Technology and Information Systems</strong></p>
+                        <p>GPA: 80%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category card">
+                    <h3>Technical Skills</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Computer Skills</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" data-width="70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Network Troubleshooting</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" data-width="75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Cisco Switching</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" data-width="75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Firewall Functionality</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" data-width="70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Technical Support</span>
+                            <span>Advanced</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Network Configuration</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" data-width="75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Access Control</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" data-width="70%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category card">
+                    <h3>Tools</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Firewall Management Tools</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" data-width="70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Microsoft Office</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" data-width="75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Network Architecture Design</span>
+                            <span>Advanced</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" data-width="85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="certificates">
+        <div class="container">
+            <h2 class="section-title">Certificates</h2>
+            <div class="certificates-grid">
+                <div class="certificate-card">
+                    <div class="certificate-img">
+                        <img src="./certificates/computer-essentials.jpg" alt="Computer Essentials" onerror="this.src='https://images.unsplash.com/photo-1587440871875-191322ee64b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'">
+                    </div>
+                    <h3>Computer Essentials</h3>
+                    <p>IT Fundamentals</p>
+                </div>
+                <div class="certificate-card">
+                    <div class="certificate-img">
+                        <img src="./certificates/internet-email.jpg" alt="Internet & Email Essentials" onerror="this.src='https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'">
+                    </div>
+                    <h3>Internet & Email Essentials</h3>
+                    <p>Digital Communication</p>
+                </div>
+                <div class="certificate-card">
+                    <div class="certificate-img">
+                        <img src="./certificates/networking-intro.jpg" alt="Introduction To Networking" onerror="this.src='https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'">
+                    </div>
+                    <h3>Introduction To Networking</h3>
+                    <p>Network Fundamentals</p>
+                </div>
+                <div class="certificate-card">
+                    <div class="certificate-img">
+                        <img src="./certificates/ccna-intro.jpg" alt="CCNA: Introduction to Networks" onerror="this.src='https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'">
+                    </div>
+                    <h3>CCNA: Introduction to Networks</h3>
+                    <p>Cisco Certified</p>
+                </div>
+                <div class="certificate-card">
+                    <div class="certificate-img">
+                        <img src="./certificates/ccna-enterprise.jpg" alt="CCNA: Enterprise Networking" onerror="this.src='https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'">
+                    </div>
+                    <h3>CCNA: Enterprise Networking, Security, and Automation</h3>
+                    <p>Advanced Networking</p>
+                </div>
+                <div class="certificate-card">
+                    <div class="certificate-img">
+                        <img src="./certificates/ccna-switching.jpg" alt="CCNA: Switching, Routing" onerror="this.src='https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'">
+                    </div>
+                    <h3>CCNA: Switching, Routing, and Wireless Essentials</h3>
+                    <p>Network Infrastructure</p>
+                </div>
+                <div class="certificate-card">
+                    <div class="certificate-img">
+                        <img src="./imge/55.jpg" alt="Cyber Security Basics">
+                    </div>
+                    <h3>Cyber Security Basics</h3>
+                    <p>Security Fundamentals</p>
+                </div>
+                <div class="certificate-card">
+                    <div class="certificate-img">
+                        <img src="./imge/77.jpg" alt="Career Path in Cyber Security">
+                    </div>
+                    <h3>Career Path in Cyber Security</h3>
+                    <p>Professional Development</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Information</h2>
+            <div class="card">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>(+20) 01010514741</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/201010514741" target="_blank">WhatsApp: (+20) 01010514741</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>faresdezel575@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-linkedin"></i>
+                        <a href="https://www.linkedin.com/in/eng-fares-mohamed-48a29a38b/?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank">LinkedIn Profile</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <a href="https://www.instagram.com/" target="_blank">Instagram Profile</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Cairo, Sharqia Governorate, Minya Al Qamh City, and Cairo, Salam City, Gamal Abdel Nasser Street</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Fares Morsi. All Rights Reserved.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/eng-fares-mohamed-48a29a38b/?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/201010514741" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://github.com/" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+            <a href="#" class="download-btn" id="downloadTrigger">Download CV</a>
+        </div>
+    </footer>
+    
+    <!-- Download Modal -->
+    <div class="modal" id="downloadModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Download CV</h3>
+            <p>How would you like to download my CV?</p>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="downloadPDF">Download PDF</button>
+                <button class="modal-btn secondary" id="viewOnline">View Online</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Certificate Image Modal -->
+    <div class="cert-modal" id="certModal">
+        <div class="cert-modal-content">
+            <span class="cert-modal-close">&times;</span>
+            <img id="certModalImage" src="" alt="Certificate">
+        </div>
+    </div>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.2
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate skill bars when skills section is visible
+                    if (entry.target.id === 'skills') {
+                        animateSkillBars();
+                    }
+                    
+                    // Animate timeline items when experience/education sections are visible
+                    if (entry.target.id === 'experience' || entry.target.id === 'education') {
+                        animateTimelineItems(entry.target);
+                    }
+                    
+                    // Animate certificate cards when certificates section is visible
+                    if (entry.target.id === 'certificates') {
+                        animateCertificateCards(entry.target);
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observe sections for animations
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Animate skill bars
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-level');
+            
+            skillBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        }
+        
+        // Animate timeline items
+        function animateTimelineItems(section) {
+            const timelineItems = section.querySelectorAll('.timeline-item');
+            
+            timelineItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.classList.add('visible');
+                }, index * 300);
+            });
+        }
+        
+        // Animate certificate cards
+        function animateCertificateCards(section) {
+            const certificateCards = section.querySelectorAll('.certificate-card');
+            
+            certificateCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('visible');
+                }, index * 200);
+            });
+        }
+        
+        // Download CV functionality
+        const downloadTrigger = document.getElementById('downloadTrigger');
+        const downloadModal = document.getElementById('downloadModal');
+        const closeModal = document.querySelector('.close-modal');
+        const downloadPDF = document.getElementById('downloadPDF');
+        const viewOnline = document.getElementById('viewOnline');
+        
+        downloadTrigger.addEventListener('click', function(e) {
+            e.preventDefault();
+            downloadModal.style.display = 'flex';
+        });
+        
+        closeModal.addEventListener('click', function() {
+            downloadModal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target === downloadModal) {
+                downloadModal.style.display = 'none';
+            }
+        });
+        
+        // CV Download functionality
+        downloadPDF.addEventListener('click', function() {
+            const cvPath = './cv/Fares_Mohamed_Morsi_CV.pdf';
+            
+            // Try to fetch the file to check if it exists
+            fetch(cvPath, { method: 'HEAD' })
+                .then(response => {
+                    if (response.ok) {
+                        // File exists, trigger download
+                        const link = document.createElement('a');
+                        link.href = cvPath;
+                        link.download = 'Fares_Mohamed_Morsi_CV.pdf';
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                    } else {
+                        // File doesn't exist, show instructions
+                        alert('CV file not found. Please:\n1. Create your CV as PDF\n2. Name it: Fares_Mohamed_Morsi_CV.pdf\n3. Place it in the cv/ folder\n\nOr contact me through the social links for a copy.');
+                    }
+                    downloadModal.style.display = 'none';
+                })
+                .catch(() => {
+                    // File doesn't exist or error
+                    alert('CV file not found. Please:\n1. Create your CV as PDF\n2. Name it: Fares_Mohamed_Morsi_CV.pdf\n3. Place it in the cv/ folder\n\nOr contact me through the social links for a copy.');
+                    downloadModal.style.display = 'none';
+                });
+        });
+        
+        viewOnline.addEventListener('click', function() {
+            const cvPath = './cv/Fares_Mohamed_Morsi_CV.pdf';
+            
+            // Try to open the CV online
+            fetch(cvPath, { method: 'HEAD' })
+                .then(response => {
+                    if (response.ok) {
+                        window.open(cvPath, '_blank');
+                    } else {
+                        alert('CV file not found. Please add your CV PDF file to the cv/ folder.');
+                    }
+                    downloadModal.style.display = 'none';
+                })
+                .catch(() => {
+                    alert('CV file not found. Please add your CV PDF file to the cv/ folder.');
+                    downloadModal.style.display = 'none';
+                });
+        });
+        
+        // LinkedIn functionality - URLs already set in HTML
+        
+        // Certificate Image Modal Functionality
+        const certModal = document.getElementById('certModal');
+        const certModalImage = document.getElementById('certModalImage');
+        const certModalClose = document.querySelector('.cert-modal-close');
+        const certificateCards = document.querySelectorAll('.certificate-card');
+        
+        // Open certificate modal on card click
+        certificateCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const certImg = this.querySelector('.certificate-img img');
+                if (certImg) {
+                    const imgSrc = certImg.getAttribute('src');
+                    if (imgSrc && imgSrc !== '#') {
+                        certModalImage.src = imgSrc;
+                        certModal.classList.add('active');
+                        document.body.style.overflow = 'hidden'; // Prevent body scrolling
+                    }
+                }
+            });
+        });
+        
+        // Close certificate modal
+        certModalClose.addEventListener('click', function() {
+            certModal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restore body scrolling
+        });
+        
+        // Close modal on background click
+        certModal.addEventListener('click', function(e) {
+            if (e.target === certModal) {
+                certModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && certModal.classList.contains('active')) {
+                certModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>
